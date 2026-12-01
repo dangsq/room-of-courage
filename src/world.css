@@ -1,0 +1,18 @@
+.story-world{position:absolute;inset:0;overflow:hidden;pointer-events:none;isolation:isolate;z-index:0;background:#e9e4d5}
+.world-layer{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 2s ease;will-change:opacity}
+.world-layer.is-active{opacity:1}
+.world-layer>svg{display:block;width:100%;height:100%;overflow:hidden}
+.story-world:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.65'/%3E%3C/svg%3E")}
+.world-rain{animation:world-rain-fall 1.5s linear infinite}
+.world-storm-clouds{animation:world-cloud-drift 19s ease-in-out infinite alternate}
+.world-star{animation:world-star-glimmer 5s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.world-firefly{animation:world-firefly-float 7s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.world-petal{animation:world-petal-float 11s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.world-layer:not(.is-active) .world-rain,.world-layer:not(.is-active) .world-storm-clouds,.world-layer:not(.is-active) .world-star,.world-layer:not(.is-active) .world-firefly,.world-layer:not(.is-active) .world-petal{animation-play-state:paused}
+@keyframes world-rain-fall{from{transform:translate(20px,-45px)}to{transform:translate(-20px,45px)}}
+@keyframes world-cloud-drift{from{transform:translateX(-13px)}to{transform:translateX(17px)}}
+@keyframes world-star-glimmer{0%,100%{opacity:.3}50%{opacity:.85}}
+@keyframes world-firefly-float{0%,100%{opacity:.16;transform:translate(0,0)}45%{opacity:.85;transform:translate(13px,-17px)}70%{opacity:.4;transform:translate(-8px,-23px)}}
+@keyframes world-petal-float{0%,100%{transform:translate(0,0) rotate(0deg);opacity:.3}50%{transform:translate(18px,26px) rotate(3deg);opacity:.75}}
+@media(max-width:600px){.world-forest-frame{opacity:.42}.world-distant-wood{opacity:.12}}
+@media(prefers-reduced-motion:reduce){.world-layer{transition:none}.world-rain,.world-storm-clouds,.world-star,.world-firefly,.world-petal{animation:none!important}}
